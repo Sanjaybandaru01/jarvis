@@ -1,0 +1,12 @@
+[project]
+name = "jarvis-ai"
+version = "1.0.0"
+description = "JARVIS AI web assistant and Vercel serverless API"
+readme = "README.md"
+requires-python = ">=3.12"
+# Serverless API endpoints use Python stdlib only.
+# Full Windows desktop GUI/voice/automation dependencies are in requirements-desktop.txt.
+dependencies = []
+
+[tool.vercel]
+entrypoint = "api.index:handler"
