@@ -1,0 +1,64 @@
+# Environment & Secrets
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+/downloads/
+!public/downloads/
+!public/downloads/*.zip
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Databases & Logs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+logs/*.log
+logs/*.txt
+
+# Voice & AI Models (large binaries)
+models/*.onnx
+models/*.onnx.json
+models/*.bin
+models/vosk-*/
+
+# Testing & IDE
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Generated screenshots or temp audio
+assets/sounds/*.wav
+!assets/sounds/activation.wav
+temp_*.wav

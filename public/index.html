@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#00E5FF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>J.A.R.V.I.S — Personal AI Assistant</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar with Download Desktop App + Mobile PWA Install + Enable JARVIS -->
+    <header class="top-bar glass">
+      <div class="brand-group">
+        <div class="brand-dot"></div>
+        <div>
+          <h1 class="brand-title">J.A.R.V.I.S</h1>
+          <span id="state-pill" class="state-pill">SYSTEM ONLINE</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a
+          id="download-desktop-btn"
+          class="btn btn-primary"
+          href="/downloads/JARVIS_AI_Desktop.zip"
+          download="JARVIS_AI_Desktop.zip"
+          title="Download full Windows Desktop App (extract & run install_and_run.bat, then click Enable JARVIS)"
+        >
+          ⬇ Download Desktop App
+        </a>
+        <button id="install-pwa-btn" class="btn btn-outline hidden" type="button">
+          📲 Install Mobile App
+        </button>
+        <button id="enable-jarvis-btn" class="btn btn-toggle" type="button" aria-pressed="false">
+          Enable JARVIS: OFF
+        </button>
+        <button id="open-settings-btn" class="btn btn-ghost" type="button" title="Settings">
+          ⚙ Settings
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Tabs -->
+    <nav class="mobile-tabs">
+      <button class="tab-btn active" data-tab="hud" type="button">Core HUD</button>
+      <button class="tab-btn" data-tab="chat" type="button">AI Chat</button>
+      <button class="tab-btn" data-tab="tools" type="button">Tasks &amp; Setup</button>
+    </nav>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+      <!-- Left / Center Visualizer HUD -->
+      <section id="panel-hud" class="panel glass active-panel">
+        <div class="hud-header">
+          <div id="clock-display" class="clock">--:--</div>
+          <div id="date-display" class="muted">---</div>
+        </div>
+
+        <div class="visualizer-wrap">
+          <canvas id="jarvis-canvas" width="340" height="340"></canvas>
+          <p id="hud-caption" class="muted center-text">
+            Tap the orb or click <strong>Enable JARVIS</strong> above, then say <em>"Hey Jarvis"</em>.
+          </p>
+        </div>
+
+        <div class="last-exchange glass-soft">
+          <div id="last-user" class="exchange-user">You: Ready for your command.</div>
+          <div id="last-reply" class="exchange-bot">JARVIS: Systems online.</div>
+        </div>
+
+        <div class="quick-chips">
+          <button class="chip" data-cmd="What time is it?" type="button">Time</button>
+          <button class="chip" data-cmd="What is today's weather?" type="button">Weather</button>
+          <button class="chip" data-cmd="Open Google" type="button">Open Google</button>
+          <button class="chip" data-cmd="Open YouTube" type="button">YouTube</button>
+          <button class="chip" data-cmd="Tell me a joke" type="button">Joke</button>
+        </div>
+      </section>
+
+      <!-- Center Chat Stream -->
+      <section id="panel-chat" class="panel glass">
+        <div class="panel-title-row">
+          <h2>AI CONVERSATION</h2>
+          <button id="clear-chat-btn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+        </div>
+        <div id="chat-stream" class="chat-stream"></div>
+      </section>
+
+      <!-- Right Tools / Tasks / Desktop Setup Guide -->
+      <section id="panel-tools" class="panel glass">
+        <div class="panel-title-row">
+          <h2>TASKS &amp; INSTALL GUIDE</h2>
+        </div>
+
+        <div class="card-block glass-soft">
+          <h3>Desktop Installer Instructions</h3>
+          <ol class="guide-list">
+            <li>Click <strong>Download Desktop App</strong> at the top to get <code>JARVIS_AI_Desktop.zip</code>.</li>
+            <li>Extract the ZIP folder on Windows and run <code>install_and_run.bat</code> (requires Python 3.11+).</li>
+            <li>Once JARVIS opens, click <strong>Enable JARVIS: OFF</strong> to turn background <em>"Hey Jarvis"</em> listening ON.</li>
+            <li>Say <em>"Jarvis shutdown"</em> anytime to turn Enable back OFF.</li>
+          </ol>
+        </div>
+
+        <div class="card-block glass-soft">
+          <h3>Tasks &amp; Shopping List</h3>
+          <div class="inline-form">
+            <input id="task-input" type="text" placeholder="Add task or shopping item..." />
+            <button id="add-task-btn" class="btn btn-primary btn-sm" type="button">Add</button>
+          </div>
+          <ul id="task-list" class="item-list"></ul>
+        </div>
+
+        <div class="card-block glass-soft">
+          <h3>Saved Memories</h3>
+          <div class="inline-form">
+            <input id="memory-input" type="text" placeholder="Remember something..." />
+            <button id="add-memory-btn" class="btn btn-primary btn-sm" type="button">Save</button>
+          </div>
+          <ul id="memory-list" class="item-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Bottom Input & Voice Control Bar -->
+    <footer class="bottom-bar glass">
+      <input
+        id="text-input"
+        type="text"
+        placeholder="Ask JARVIS or give a command..."
+        autocomplete="off"
+      />
+      <button id="send-btn" class="btn btn-primary" type="button">Send</button>
+      <button id="mic-btn" class="btn btn-primary" type="button">🎙 Listen</button>
+      <button id="stop-tts-btn" class="btn btn-danger" type="button" disabled>Stop</button>
+      <button id="mute-btn" class="btn btn-ghost" type="button">Mute</button>
+    </footer>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass">
+      <div class="panel-title-row">
+        <h2>JARVIS WEB SETTINGS</h2>
+        <button id="close-settings-btn" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <div class="form-grid">
+        <label>
+          Groq Model
+          <input id="cfg-model" type="text" value="openai/gpt-oss-20b" />
+        </label>
+        <label>
+          Optional Personal Groq API Key (only if server env isn't set)
+          <input id="cfg-api-key" type="password" placeholder="gsk_... (kept in browser session only)" />
+        </label>
+        <label>
+          Speech Speed (<span id="cfg-speed-val">1.0x</span>)
+          <input id="cfg-speed" type="range" min="0.6" max="1.8" step="0.1" value="1.0" />
+        </label>
+        <label>
+          Speech Volume (<span id="cfg-vol-val">90%</span>)
+          <input id="cfg-vol" type="range" min="0" max="1" step="0.1" value="0.9" />
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="clear-mem-btn" class="btn btn-danger" type="button">Clear Memories</button>
+        <button id="save-settings-btn" class="btn btn-primary" type="button">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
