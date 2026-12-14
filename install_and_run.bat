@@ -31,13 +31,13 @@ if not exist ".venv\Scripts\python.exe" (
 
 echo Checking/installing dependencies (this may take a minute on first run)...
 ".venv\Scripts\python.exe" -m pip install --upgrade pip >nul 2>nul
-".venv\Scripts\python.exe" -m pip install -r requirements.txt
+".venv\Scripts\python.exe" -m pip install -r requirements-desktop.txt
 
 echo Launching J.A.R.V.I.S AI...
 if exist ".venv\Scripts\pythonw.exe" (
-    start "" ".venv\Scripts\pythonw.exe" main.py
+    start "" ".venv\Scripts\pythonw.exe" jarvis_desktop.py
 ) else (
-    start "" ".venv\Scripts\python.exe" main.py
+    start "" ".venv\Scripts\python.exe" jarvis_desktop.py
 )
 
 endlocal

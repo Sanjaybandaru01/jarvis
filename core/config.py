@@ -254,9 +254,9 @@ def set_windows_autostart(enabled: bool, background: bool = True) -> tuple[bool,
         app_name = "JARVIS_AI"
         pythonw = BASE_DIR / ".venv" / "Scripts" / "pythonw.exe"
         python_exe = pythonw if pythonw.exists() else (BASE_DIR / ".venv" / "Scripts" / "python.exe")
-        main_py = BASE_DIR / "main.py"
+        entry_py = BASE_DIR / "jarvis_desktop.py"
         bg_flag = " --background" if background else ""
-        command = f'"{python_exe}" "{main_py}"{bg_flag}'
+        command = f'"{python_exe}" "{entry_py}"{bg_flag}'
 
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, run_key_path, 0, winreg.KEY_SET_VALUE) as key:
             if enabled:

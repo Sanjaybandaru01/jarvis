@@ -16,10 +16,14 @@ def test_desktop_download_zip_has_no_secrets_and_has_installer() -> None:
     with zipfile.ZipFile(zip_path, "r") as zf:
         names = set(zf.namelist())
 
-    assert "JARVIS_AI/main.py" in names
+    assert "JARVIS_AI/jarvis_desktop.py" in names
+    assert "JARVIS_AI/requirements-desktop.txt" in names
     assert "JARVIS_AI/install_and_run.bat" in names
     assert "JARVIS_AI/run_jarvis.bat" in names
     assert "JARVIS_AI/.env.example" in names
+    # Root main.py must not exist (it collides with Vercel Python entrypoint auto-detection)
+    assert not (BASE_DIR / "main.py").exists()
+    assert (BASE_DIR / "jarvis_desktop.py").is_file()
     # Never ship live .env secrets or SQLite DB inside public downloads
     assert "JARVIS_AI/.env" not in names
     assert not any(n.endswith(".db") for n in names)
